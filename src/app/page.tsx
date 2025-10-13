@@ -90,9 +90,9 @@ function InfiniteScrollLoop({
 
 export default function Home() {
   return (
-    <div className="h-screen bg-black text-white font-mono flex overflow-hidden">
+    <div className="h-screen bg-black text-white font-mono flex items-start overflow-hidden">
       {/* Left side - Title and by */}
-      <div className="w-1/2 flex flex-col justify-start items-start p-8">
+      <div className="flex flex-col justify-start items-start p-8">
         <h1 className="text-3xl font-bold mb-4">enrico.domains</h1>
         <p className="text-sm">
           by{" "}
@@ -106,7 +106,7 @@ export default function Home() {
       </div>
 
       {/* Right side - Infinite scroll domains */}
-      <div className="w-1/2 flex items-center justify-center p-8 h-full">
+      <div className="flex-1 flex items-center justify-center p-8 h-full">
         <InfiniteScrollLoop
           outerStyle={{
             position: "relative",
