@@ -92,9 +92,9 @@ export default function Home() {
   return (
     <div className="h-screen bg-black text-white font-mono flex overflow-hidden">
       {/* Left side - Title and by */}
-      <div className="w-1/2 flex flex-col justify-center items-center p-8">
-        <h1 className="text-6xl font-bold mb-8">enrico.domains</h1>
-        <p className="text-xl">
+      <div className="w-1/2 flex flex-col justify-start items-start p-8">
+        <h1 className="text-3xl font-bold mb-4">enrico.domains</h1>
+        <p className="text-sm">
           by{" "}
           <a
             href="https://enrico.tonia.to"
@@ -126,7 +126,7 @@ export default function Home() {
                 href={`https://${domain}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-lg hover:text-gray-300 transition-colors"
+                className="block text-2xl hover:text-gray-300 transition-colors"
                 style={{
                   color: `hsl(${(index / domains.length) * 360}deg 60% 70%)`,
                 }}
