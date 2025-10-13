@@ -110,7 +110,7 @@ export default function Home() {
         <InfiniteScrollLoop
           outerStyle={{
             position: "relative",
-            height: "400px",
+            height: "100vh",
             width: "100%",
           }}
           innerStyle={{
