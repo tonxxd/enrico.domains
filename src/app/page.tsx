@@ -128,7 +128,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="block text-lg hover:text-gray-300 transition-colors"
                 style={{
-                  color: `hsl(${(index / domains.length) * 360}deg 100% 50%)`,
+                  color: `hsl(${(index / domains.length) * 360}deg 60% 70%)`,
                 }}
               >
                 {domain}
