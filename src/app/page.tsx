@@ -1,6 +1,12 @@
 "use client";
 
-import { useRef, useState, useCallback, useLayoutEffect } from "react";
+import {
+  useRef,
+  useState,
+  useCallback,
+  useLayoutEffect,
+  useEffect,
+} from "react";
 
 const domains = [
   "agent2reality.com",
@@ -25,6 +31,83 @@ const domains = [
   "tonia.to",
   "webhookify.me",
 ];
+
+// Custom hook to calculate font size based on container width
+function useResponsiveFontSize(text: string, maxFontSize: number = 24) {
+  const [fontSize, setFontSize] = useState(maxFontSize);
+  const textRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const calculateFontSize = () => {
+      if (textRef.current) {
+        const container = textRef.current.parentElement;
+        if (container) {
+          const containerWidth = container.offsetWidth;
+          const textLength = text.length;
+
+          // Create a temporary element to measure text width
+          const tempElement = document.createElement("span");
+          tempElement.style.fontSize = `${maxFontSize}px`;
+          tempElement.style.fontFamily = "monospace";
+          tempElement.style.visibility = "hidden";
+          tempElement.style.position = "absolute";
+          tempElement.textContent = text;
+          document.body.appendChild(tempElement);
+
+          const textWidth = tempElement.offsetWidth;
+          document.body.removeChild(tempElement);
+
+          // Calculate the scale factor to fit the container
+          const scaleFactor = Math.min(1, containerWidth / textWidth);
+          const newFontSize = Math.max(12, maxFontSize * scaleFactor);
+
+          setFontSize(newFontSize);
+        }
+      }
+    };
+
+    calculateFontSize();
+
+    const handleResize = () => calculateFontSize();
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, [text, maxFontSize]);
+
+  return { fontSize, textRef };
+}
+
+// Component for domain links with responsive font sizing
+function DomainLink({
+  domain,
+  index,
+  color,
+}: {
+  domain: string;
+  index: number;
+  color: string;
+}) {
+  const { fontSize, textRef } = useResponsiveFontSize(domain, 16);
+
+  return (
+    <a
+      ref={textRef}
+      href={`https://${domain}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block hover:opacity-70 transition-opacity"
+      style={{
+        color,
+        fontSize: `${fontSize}px`,
+        fontFamily: "monospace",
+        textAlign: "center",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {domain}
+    </a>
+  );
+}
 
 function InfiniteScrollLoop({
   surroundingBackup = 4,
@@ -75,13 +158,19 @@ function InfiniteScrollLoop({
         {Array(surroundingBackup)
           .fill(null)
           .map((_, i) => (
-            <div key={`backup-${i}`}>{children}</div>
+            <div key={`backup-${i}`} className="mb-4">
+              {children}
+            </div>
           ))}
-        <div ref={contentRef}>{children}</div>
+        <div ref={contentRef} className="mb-4">
+          {children}
+        </div>
         {Array(surroundingBackup)
           .fill(null)
           .map((_, i) => (
-            <div key={`backup-after-${i}`}>{children}</div>
+            <div key={`backup-after-${i}`} className="mb-4">
+              {children}
+            </div>
           ))}
       </div>
     </div>
@@ -90,27 +179,40 @@ function InfiniteScrollLoop({
 
 export default function Home() {
   return (
-    <div className="h-screen bg-black text-white font-mono flex items-start overflow-hidden">
-      {/* Left side - Title and by */}
-      <div className="flex flex-col justify-start items-start p-8">
-        <h1 className="text-3xl font-bold mb-4">enrico.domains</h1>
-        <p className="text-sm">
+    <div
+      className="h-screen font-mono flex flex-col items-center justify-center overflow-hidden"
+      style={{
+        backgroundColor: "#F4F4EF",
+        color: "black",
+        border: "4px solid #D7FE8A",
+      }}
+    >
+      {/* Title and by at the top */}
+      <div
+        className="flex flex-col items-center mb-0 justify-end"
+        style={{ backgroundColor: "#F4F4EF" }}
+      >
+        <h1 className="text-4xl font-bold mb-2" style={{ color: "black" }}>
+          enrico.domains
+        </h1>
+        <p className="text-sm" style={{ color: "black" }}>
           by{" "}
           <a
             href="https://enrico.tonia.to"
             className="underline hover:no-underline"
+            style={{ color: "black" }}
           >
             enrico.tonia.to
           </a>
         </p>
       </div>
 
-      {/* Right side - Infinite scroll domains */}
-      <div className="flex-1 flex items-center justify-center p-8 h-full">
+      {/* Centered infinite scroll domains */}
+      <div className="flex items-center justify-center w-full max-w-4xl px-8">
         <InfiniteScrollLoop
           outerStyle={{
             position: "relative",
-            height: "100%",
+            height: "80vh",
             width: "100%",
           }}
           innerStyle={{
@@ -119,20 +221,14 @@ export default function Home() {
             height: "100%",
           }}
         >
-          <div className="space-y-2">
+          <div className="space-y-4 text-center">
             {domains.map((domain, index) => (
-              <a
+              <DomainLink
                 key={domain}
-                href={`https://${domain}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-2xl hover:text-gray-300 transition-colors"
-                style={{
-                  color: `hsl(${(index / domains.length) * 360}deg 60% 70%)`,
-                }}
-              >
-                {domain}
-              </a>
+                domain={domain}
+                index={index}
+                color="rgba(0, 0, 0, 0.7)"
+              />
             ))}
           </div>
         </InfiniteScrollLoop>
