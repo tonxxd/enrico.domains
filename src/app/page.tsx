@@ -110,12 +110,13 @@ export default function Home() {
         <InfiniteScrollLoop
           outerStyle={{
             position: "relative",
-            height: "100vh",
+            height: "100%",
             width: "100%",
           }}
           innerStyle={{
             overflowY: "scroll",
             scrollbarWidth: "none",
+            height: "100%",
           }}
         >
           <div className="space-y-2">
