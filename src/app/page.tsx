@@ -25,7 +25,6 @@ const domains = [
   "myservers.app",
   "orangoai.com",
   "orango-labs.com",
-  "orango.com",
   "pistacchio.dev",
   "rkety.com",
   "tinyboxes.ai",
