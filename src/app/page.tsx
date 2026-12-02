@@ -13,12 +13,20 @@ const domains = [
   "altosalentorealestate.com",
   "booki.studio",
   "enrico.domains",
+  "enricotoniato.com",
+  "eto.sh",
+  "etosh.com",
   "flam.ink",
   "flatpony.com",
+  "geodeic.com",
+  "geodic.dev",
+  "geom.sh",
   "kaymacor.com",
+  "legnago-psicologo.it",
   "mcp-use.run",
   "mockuper.net",
   "myservers.app",
+  "oranqo.com",
   "pistacchio.dev",
   "tinyboxes.ai",
   "tonia.to",
@@ -84,7 +92,7 @@ function DomainLink({
   return (
     <a
       ref={textRef}
-      href={`https://${domain}`}
+      href={domain === "eto.sh" ? "http://eto.sh/" : `https://${domain}`}
       target="_blank"
       rel="noopener noreferrer"
       className="block hover:opacity-70 transition-opacity"
