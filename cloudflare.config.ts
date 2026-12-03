@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
         htmlHandling: "drop-trailing-slash",
         notFoundHandling: "404-page",
       },
-      triggers: staging
+      triggers: staging || mode === "preview"
         ? undefined
         : [triggers.fetch({ pattern: "enrico.domains/*", zone: "enrico.domains" })],
       workersDev: staging,
