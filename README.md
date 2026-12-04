@@ -51,3 +51,6 @@ The staging command publishes a separate Worker on `workers.dev` with `X-Robots-
 ## Author
 
 [enrico.tonia.to](https://enrico.tonia.to)
+
+GitHub pushes to `main` trigger the production build in Cloudflare Workers Builds.
+Pull requests use a separate Cloudflare Worker Preview.
